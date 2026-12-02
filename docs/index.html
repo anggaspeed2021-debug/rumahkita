@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RumahKita - Jual Beli Rumah</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS SENDIRI -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#beranda">
+            RumahKita
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#beranda">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#rumah">Cari Rumah</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#jual">Jual Rumah</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#kontak">Kontak</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>Temukan Rumah Impian Anda</h1>
+
+            <p>
+                Temukan rumah terbaik dengan harga terjangkau
+                dan lokasi sesuai kebutuhan Anda.
+            </p>
+
+            <a href="#rumah" class="btn btn-warning btn-lg">
+                Cari Rumah Sekarang
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PENCARIAN -->
+<section class="search-section">
+
+    <div class="container">
+
+        <div class="search-box">
+
+            <h3>Cari Properti</h3>
+
+            <div class="row g-3">
+
+                <div class="col-md-5">
+
+                    <input type="text" id="keyword"
+                        class="form-control"
+                        placeholder="Nama rumah atau lokasi">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <select id="filterHarga" class="form-select">
+
+                        <option value="semua">Semua Harga</option>
+
+                        <option value="500">
+                            Di bawah Rp500 juta
+                        </option>
+
+                        <option value="1000">
+                            Rp500 juta - Rp1 miliar
+                        </option>
+
+                        <option value="lebih">
+                            Di atas Rp1 miliar
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <button onclick="cariRumah()"
+                        class="btn btn-success w-100">
+
+                        Cari Rumah
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- DAFTAR RUMAH -->
+<section class="container my-5" id="rumah">
+
+    <div class="section-title">
+
+        <h2>Daftar Rumah Dijual</h2>
+
+        <p>Pilih rumah sesuai kebutuhan Anda</p>
+
+    </div>
+
+    <div class="row g-4" id="daftarRumah"></div>
+
+</section>
+
+
+<!-- FORM JUAL RUMAH -->
+<section class="jual-section" id="jual">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Jual Rumah Anda</h2>
+
+            <p>Pasarkan properti Anda melalui RumahKita</p>
+
+        </div>
+
+        <div class="form-container">
+
+            <form id="formRumah">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Nama Rumah</label>
+
+                    <input type="text" id="namaRumah"
+                        class="form-control" required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Lokasi Rumah</label>
+
+                    <input type="text" id="lokasiRumah"
+                        class="form-control" required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Harga Rumah (Rupiah)
+                    </label>
+
+                    <input type="number" id="hargaRumah"
+                        class="form-control" min="1" required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Jumlah Kamar Tidur
+                    </label>
+
+                    <input type="number" id="kamarRumah"
+                        class="form-control" min="1" required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">URL Foto Rumah</label>
+
+                    <input type="url" id="fotoRumah"
+                        class="form-control"
+                        placeholder="https://contoh.com/foto.jpg"
+                        required>
+
+                </div>
+
+                <button type="submit"
+                    class="btn btn-success w-100">
+
+                    Tambahkan Rumah
+
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- KONTAK -->
+<section class="contact-section" id="kontak">
+
+    <div class="container text-center">
+
+        <h2>Hubungi Kami</h2>
+
+        <p>Temukan rumah terbaik bersama RumahKita.</p>
+
+        <p>Email: rumahkita@email.com</p>
+
+        <p>Telepon: 0812-3456-7890</p>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 RumahKita. Website Jual Beli Rumah.</p>
+
+</footer>
+
+
+<!-- MODAL DETAIL RUMAH -->
+<div class="modal fade" id="modalDetail" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Detail Rumah</h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body" id="isiDetail"></div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL BOOKING RUMAH -->
+<div class="modal fade" id="modalBooking" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Booking Rumah</h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <h5 id="bookingNamaRumah"></h5>
+
+                <p id="bookingHargaRumah"></p>
+
+                <form id="formBooking">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nama Pemesan
+                        </label>
+
+                        <input type="text" id="namaPemesan"
+                            class="form-control" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nomor HP
+                        </label>
+
+                        <input type="tel" id="nomorPemesan"
+                            class="form-control" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Tanggal Booking
+                        </label>
+
+                        <input type="date" id="tanggalBooking"
+                            class="form-control" required>
+
+                    </div>
+
+                    <button type="submit"
+                        class="btn btn-success w-100">
+
+                        Lanjutkan ke Pembayaran
+
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL PEMBAYARAN QR -->
+<div class="modal fade" id="modalPembayaran" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Pembayaran Booking
+                </h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <h6>RumahKita - QR Pembayaran Simulasi</h6>
+
+                <h3 class="text-success">Rp500.000</h3>
+
+                <p>Silakan pindai kode QR simulasi berikut:</p>
+
+                <div id="kodeQR"
+                    class="d-flex justify-content-center mb-3">
+                </div>
+
+                <p id="kodeBooking"
+                    class="small text-muted">
+                </p>
+
+                <div class="alert alert-warning">
+
+                    Ini hanya simulasi.
+                    QR ini bukan QRIS untuk pembayaran sungguhan.
+
+                </div>
+
+                <button type="button" id="tombolBayar"
+                    class="btn btn-success w-100">
+
+                    Simulasikan Pembayaran Berhasil
+
+                </button>
+
+                <p id="statusPembayaran"
+                    class="mt-3 fw-bold">
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JAVASCRIPT SENDIRI -->
+<script src="script.js"></script>
+
+</body>
+</html>
